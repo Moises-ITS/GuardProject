@@ -1,0 +1,16 @@
+<IfModule mod_headers.c>
+    # Anti-Clickjacking: tells site its not allowed to be embedded in <iframe>
+    Header set X-Frame-Options "DENY"
+    
+    # Anti-Sniffing: usually browsers try to guess what a file is, if a hacker uploads script but names is photo.png a browser might run it
+    Header set X-Content-Type-Options "nosniff"
+    
+    # Privacy Guard: When you click link to leave website, the browser only tells the next site member came from example.com instead of example.com/member/alex-private-id
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    
+    # Hardware Lockdown: Defines browser features is the site allowed to use, in this case none
+    Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    
+    # Master CSP Shield
+    Header set Content-Security-Policy "default-src 'self'; script-src 'self' https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://www.shpenjit.org; connect-src 'self' https://api.shpenjit.org; frame-ancestors 'none';"
+</IfModule>

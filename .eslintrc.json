@@ -1,0 +1,5 @@
+{
+    "plugins": ["security", "sonarjs"],
+    "extends": ["plugin:security/recommended", "plugin:sonarjs/recommended"]
+}
+//detects things like eval() or dangerous RegEx

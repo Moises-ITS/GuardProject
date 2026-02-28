@@ -1,0 +1,32 @@
+<!-- THE FOLLOWING IS DROP IN GO IN public/index.html into <head>-->
+
+<!-- Only trust own domain by default 
+ Allow scripts from own domain and Google APIs
+ Whitelists the SHPE API. Even if hacker injects script, script is blocked from sending data to hacker server 
+Prevent Click Jacking, however needs to be implimented on server    
+-->
+<meta http-equiv="Content-Security-Policy"
+
+    content="
+    default-src 'self';
+    script-src 'self' https://apis.google.com;
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+    img-src 'self' data: https://www.shpenjit.org; 
+    connect-src 'self' https://api.shpenjit.org;
+    frame-ancestors 'none';
+    ">
+
+
+<meta name="referrer" content = "strict-origin-when-cross-origin"> <!-- Prevents leaking referrer data to other sites -->
+
+<!-- This is the best way to load a library but assuming example.com never gets hacked 
+    integrity -> is a cryptographic hash of the file, if a hacker modifies even one character, the hash will not match
+    and browser will refuse to load the script
+    crossorigins -> This tells the browser to request the script without sending cookies/user credentials,
+    for this to work,the browser must perform a CORS(Cross-Origin Resource Sharing) Check to verify it has permission
+    to access the file's hash(integrity)
+-->
+
+<script src="https://example.com/example-framework.js" 
+        integrity="sha384-oqVuAfXRKap7fdgcCY5uykM6+R9GqQ8K/uxy9rx7HNQlGYl1kPzQho1wx4JwY8wC"
+        crossorigin="anonymous"></script>
